@@ -801,7 +801,7 @@ function custom_clear_cart_on_custom_thankyou()
 }
 
 // Временное закрытие магазина: сменить на false, чтобы снова принимать заказы.
-const NITISVETA_STORE_CLOSED = true;
+const NITISVETA_STORE_CLOSED = false;
 const NITISVETA_STORE_CLOSED_MESSAGE = 'Магазин временно закрыт на 1 неделю';
 
 if (NITISVETA_STORE_CLOSED) {
