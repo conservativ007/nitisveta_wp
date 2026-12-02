@@ -495,9 +495,7 @@ tr.cart-discount {
 
 .um-register,
 .um-login {
-	.um-alt,
-	.um-field-checkbox:not(.um-field),
-	.um-field-radio:not(.um-field) {
+	.um-alt {
 		@apply hidden;
 	}
 }
@@ -514,13 +512,6 @@ tr.cart-discount {
 
 .um-center .um-button {
 	width: 100% !important;
-}
-
-.um-register {
-	&:after {
-		content: "Я соглашаюсь на обработку персональных данных ";
-		@apply text-gray text-sm text-center w-full mt-6 block;
-	}
 }
 
 .um-form a.um-link-alt {
@@ -668,6 +659,18 @@ tr.cart-discount {
 
 .mfp-close {
 	@apply !bg-white w-[75px] h-[50px] !border !border-[#E6E6E6] !flex items-center justify-center !-top-16 !opacity-100 rounded-md;
+}
+
+.mfp-close > * {
+	pointer-events: none;
+}
+
+.mfp-bg {
+	z-index: 1198 !important;
+}
+
+.mfp-wrap {
+	z-index: 1199 !important;
 }
 
 .mfp-content {

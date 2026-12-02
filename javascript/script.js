@@ -9,6 +9,8 @@
  * https://esbuild.github.io/
  */
 
+import { initAuthForms } from './modules/auth.js';
+
 const initSwiper = (selector, options) => {
 	const elements = document.querySelectorAll(selector);
 
@@ -419,12 +421,21 @@ jQuery(document).ready(function ($) {
 		$('.mm-button-icon-close').toggleClass('hidden');
 	});
 
+	$('.mobile-menu .open-popup-link').on('click', function () {
+		$('.mobile-menu').addClass('hidden');
+		$('.mm-button-icon-hamburger').removeClass('hidden');
+		$('.mm-button-icon-close').addClass('hidden');
+		$('.mm-button').attr('aria-expanded', 'false');
+	});
+
 	$('.open-popup-link').magnificPopup({
 		type: 'inline',
 		midClick: true, // Allow opening popup on middle mouse click. Always set it to true if you don't provide alternative source in href.
 		closeMarkup:
 			'<button title="%title%" type="button" class="mfp-close"><svg width="24" height="23" viewBox="0 0 24 23" fill="none"><line x1="21" y1="2.82843" x2="2.82843" y2="21" stroke="#3B2F4A" stroke-width="4" stroke-linecap="round"/><line x1="2" y1="-2" x2="27.6985" y2="-2" transform="matrix(0.707107 0.707107 0.707107 -0.707107 3 0)" stroke="#3B2F4A" stroke-width="4" stroke-linecap="round"/></svg></button>',
 	});
+
+		initAuthForms();
 
 	// if (
 	// 	$('body').hasClass('woocommerce-cart') &&

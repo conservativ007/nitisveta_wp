@@ -11,10 +11,24 @@ function nitisveta_scripts()
   wp_enqueue_style('cart', get_template_directory_uri() . '/assets/css/cart.css', [], '', 'all');
   wp_enqueue_script('nitisveta-swiper', get_template_directory_uri() . '/assets/libs/swiper-bundle.min.js', [], NITISVETA_VERSION, true);
   wp_enqueue_script('nitisveta-magnific', get_template_directory_uri() . '/assets/libs/jquery.magnific-popup.min.js', ['jquery'], NITISVETA_VERSION, true);
-  wp_enqueue_script('nitisveta-script', get_template_directory_uri() . '/assets/jsmin/script.min.js', ['jquery', 'nitisveta-swiper', 'nitisveta-magnific'], NITISVETA_VERSION, true);
+  wp_enqueue_script(
+    'nitisveta-script',
+    get_template_directory_uri() . '/assets/jsmin/script.min.js',
+    ['jquery', 'nitisveta-swiper', 'nitisveta-magnific'],
+    filemtime(get_template_directory() . '/assets/jsmin/script.min.js'),
+    true
+  );
   // wp_enqueue_script('nitisveta-script', get_template_directory_uri() . '/js/script.min.js', [], NITISVETA_VERSION, true);
 
   wp_localize_script('nitisveta-script', 'ajax_object', ['ajax_url' => admin_url('admin-ajax.php')]);
+  wp_localize_script('nitisveta-script', 'nitisvetaRegistration', [
+    'ajaxUrl' => admin_url('admin-ajax.php'),
+    'emailNonce' => wp_create_nonce('nitisveta_registration_email'),
+  ]);
+  wp_localize_script('nitisveta-script', 'nitisvetaLogin', [
+    'ajaxUrl' => admin_url('admin-ajax.php'),
+    'nonce' => wp_create_nonce('nitisveta_login'),
+  ]);
 
   wp_enqueue_script(
     'share-button',

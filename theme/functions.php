@@ -11,6 +11,7 @@ $inc_path = get_template_directory() . '/inc/';
 //  custom scripts
 require_once $inc_path . 'scripts.php';
 require_once $inc_path . 'cities.php';
+require_once $inc_path . 'auth.php';
 
 // require_once $inc_path . 'woocommerce/order-statuses.php';
 
@@ -683,23 +684,6 @@ function limit_shipping_to_cities($rates, $package)
 
     return $rates;
 }
-
-// add_action('um_registration_complete', 'custom_um_registration_redirect', 10, 1);
-// function custom_um_registration_redirect($user_id)
-// {
-// 	um_fetch_user($user_id);
-// 	UM()->user()->auto_login($user_id);
-
-// 	if ($_SERVER['REQUEST_URI'] == '/cart') {
-// 		wp_redirect(home_url('/cart'));
-// 	} elseif ($_SERVER['REQUEST_URI'] == '/loginregister') {
-// 		wp_redirect(home_url('/profile'));
-// 	} else {
-// 		// Здесь может быть стандартное перенаправление, если не выполняется ни одно из условий выше
-// 		wp_redirect(home_url('/checkout'));
-// 	}
-// 	exit;
-// }
 
 function add_custom_class_to_html_tag()
 {
